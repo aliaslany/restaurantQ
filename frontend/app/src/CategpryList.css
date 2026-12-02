@@ -1,0 +1,72 @@
+/* Styling for the AlertDialogFooter */
+.alert-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 15px;
+  padding: 20px;
+  background-color: #2d3748; /* Dark background for the footer */
+  border-top: 1px solid #4a5568;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Cancel Button Styling */
+.btn-cancel {
+  background-color: #edf2f7; /* Light grey background */
+  color: #2d3748; /* Dark text */
+  padding: 10px 20px;
+  border-radius: 8px;
+  border: 1px solid #4a5568;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background-color: #cbd5e0; /* Light grey on hover */
+  border-color: #2d3748;
+  color: #ffffff; /* White text on hover */
+}
+
+.btn-cancel:active {
+  background-color: #e2e8f0; /* Slightly lighter grey on active */
+  border-color: #2d3748;
+  transform: translateY(1px); /* Slight press down effect */
+}
+
+/* Delete Button Styling */
+.btn-delete {
+  background-color: #f56565; /* Red background */
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  box-shadow: 0px 4px 15px rgba(255, 59, 48, 0.3);
+}
+
+.btn-delete:hover {
+  background-color: #e53e3e; /* Darker red on hover */
+  transform: translateY(-2px); /* Lift effect on hover */
+}
+
+.btn-delete:active {
+  background-color: #9b2c2c; /* Darker red on active */
+  transform: translateY(1px); /* Slight press down effect on click */
+}
+
+/* Responsive Styling */
+@media (max-width: 600px) {
+  .alert-dialog-footer {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .btn-cancel, .btn-delete {
+    font-size: 14px;
+    padding: 8px 16px;
+  }
+}

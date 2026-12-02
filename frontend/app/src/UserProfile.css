@@ -1,0 +1,344 @@
+/* General styling for the user profile */
+.user-profile-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;  /* Dark theme */
+    color: #e0e0e0;
+    min-height: 100vh;
+    padding: 20px;
+    direction: rtl; /* Right-to-left layout */
+  }
+  
+  .user-profile {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 1200px;
+    background:linear-gradient(rgba(4, 12, 29, 0.75) , rgba(3, 0, 17, 0.85)); /* Dark theme */
+
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+  }
+  
+  .tabs {
+    display: flex;
+    background-color: #1d1541;
+  }
+  
+  .tab-button {
+    flex: 1;
+    padding: 15px;
+    text-align: center;
+    cursor: pointer;
+    color: #e0e0e0;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    background-color: #0e1636;
+    transition: background-color 0.3s ease;
+  }
+  
+  .tab-button:hover,
+  .tab-button.active {
+    background-color: #021657;
+    color: #ffffff;
+  }
+  
+  .tab-content-wrapper {
+    padding: 20px;
+  }
+  
+  /* Profile tab */
+  .profile-header {
+    text-align: center;
+    margin-bottom: 20px;
+  }
+  
+  .profile-picture {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid #444;
+    margin-bottom: 10px;
+  }
+  
+  .user-bio {
+    font-size: 14px;
+    color: #b0b0b0;
+  }
+  
+  .profile-details p {
+    margin: 8px 0;
+    font-size: 14px;
+  }
+  
+  /* Table styling */
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 16px;
+  }
+  
+  .table th,
+  .table td {
+    background-color: #021657;
+    padding: 12px;
+    text-align: center;
+    font-size: 14px;
+  }
+  
+  .table th {
+    background-color: #112258;
+    color: #e0e0e0;
+  }
+  
+  .table td {
+    background-color: #2b3342;
+    color: #e0e0e0;
+  }
+  
+  /* Buttons */
+  button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-accept {
+    background-color: #4caf50;
+    color: white;
+  }
+  
+  .btn-accept:hover {
+    background-color: #6bc0a4;
+  }
+  
+  .btn-reject {
+    background-color: #c22014;
+    color: white;
+  }
+  
+  .btn-reject:hover {
+    background-color: #e53935;
+  }
+  
+  .btn-remove {
+    background-color: #ff9822;
+    color: white;
+  }
+  
+  .btn-remove:hover {
+    background-color: #f4511e;
+  }
+  
+  /* Modal */
+  .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .modal-content {
+    background-color: #2c2c2c;
+    padding: 20px;
+    border-radius: 8px;
+    text-align: center;
+    color: #e0e0e0;
+    max-width: 400px;
+    width: 90%;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    color: #e0e0e0;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+
+  /* General Button Styles */
+button {
+    padding: 8px 16px;
+    font-size: 14px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  /* پاسخ‌ها Button Styles */
+  .btn-view-response {
+    background-color: #1976d2; /* Blue */
+    color: white;
+    border-radius: 20px;
+    font-weight: bold;
+    padding: 8px 20px;
+  }
+  
+  .btn-view-response:hover {
+    background-color: #1565c0;
+    box-shadow: 0 4px 8px rgba(25, 118, 210, 0.4);
+  }
+  
+  /* وضعیت Buttons Styles */
+  .btn-accept {
+    background-color: #4caf50; /* Green */
+    color: white;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+    margin-left: 15px;
+  }
+  
+  .btn-accept:hover {
+    background-color: #45a049;
+    box-shadow: 0 4px 8px rgba(76, 175, 80, 0.4);
+  }
+  
+  .btn-reject {
+    background-color: #f44336; /* Red */
+    color: white;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 4px;
+  }
+  
+  .btn-reject:hover {
+    background-color: #e53935;
+    box-shadow: 0 4px 8px rgba(244, 67, 54, 0.4);
+  }
+  
+  /* حذف از علاقه‌مندی‌ها Button Styles */
+  .btn-remove {
+    background-color: #ff9800; /* Orange */
+    color: white;
+    font-weight: bold;
+    padding: 8px 20px;
+    border-radius: 20px;
+  }
+  
+  .btn-remove:hover {
+    background-color: #fb8c00;
+    box-shadow: 0 4px 8px rgba(255, 152, 0, 0.4);
+  }
+  
+
+  .modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    position: relative; /* Important for positioning the close button inside */
+    background-color: #1e1e1e;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 80%;
+    overflow-y: auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px; /* Make it large enough to see */
+    color: #ffffff; /* Ensure it contrasts with the modal background */
+    cursor: pointer;
+    z-index: 1100; /* Keep it above other modal content */
+    outline: none; /* Remove focus outline */
+    padding: 5px;
+    transition: transform 0.3s, color 0.3s;
+}
+
+.modal-close-button:hover {
+    color: #ff6666; /* Add a hover effect for better UX */
+    transform: scale(1.2); /* Slightly enlarge the button on hover */
+}
+
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px; /* Adjust as needed */
+}
+
+.btn-calculate-result {
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.btn-calculate-result:hover {
+  background-color: #218838;
+}
+
+.custom-button {
+  border: none;
+  background: linear-gradient(135deg, #4e9af1, #0056d8);
+  color: white;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.custom-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.custom-button:active {
+  transform: translateY(0);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.profile-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* Centers the content horizontally */
+    justify-content: center; /* Centers the content vertically (if needed) */
+    text-align: center; /* Ensures the text inside <h2> is centered */
+}
+
+.profile-picture {
+    border-radius: 50%;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 16px; /* Space between the picture and name */
+}
+
+h2 {
+    margin: 0;
+}
+

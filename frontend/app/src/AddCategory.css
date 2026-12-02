@@ -1,0 +1,85 @@
+/* General Button Styles */
+.btn-add-category {
+    background-color: #4e9af1;
+    color: white;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .btn-add-category:hover {
+    background-color: #428fe7;
+    transform: translateY(-2px);
+  }
+  
+  .btn-add-category:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+  
+  /* Modal Customization */
+  .custom-modal {
+    padding: 20px;
+    border-radius: 10px;
+    background: #1e1e2f;
+    color: white;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+  
+  .custom-modal h2 {
+    color: #4e9af1;
+  }
+  
+  /* Input Fields */
+  .custom-input {
+    width: 100%;
+    padding: 8px;
+    margin-top: 5px;
+    border: 1px solid #444;
+    border-radius: 6px;
+    background: #2e2e3f;
+    color: white;
+  }
+  
+  .custom-input:focus {
+    border-color: #4e9af1;
+    box-shadow: 0 0 4px #4e9af1;
+    outline: none;
+  }
+  
+  /* Footer Buttons */
+  .btn-submit {
+    background-color: #4e9af1;
+    color: white;
+    padding: 8px 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 10px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .btn-submit:hover {
+    background-color: #0056d8;
+  }
+  
+  .btn-cancel {
+    background-color: transparent;
+    color: white;
+    padding: 8px 16px;
+    border: 1px solid #666;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .btn-cancel:hover {
+    border-color: #4e9af1;
+    color: #4e9af1;
+  }
+  
