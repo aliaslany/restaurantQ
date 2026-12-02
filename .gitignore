@@ -6,12 +6,16 @@ node_modules/
 dist/
 */dist/
 build/
+.wrangler/
+*/.wrangler/
 
 # Environment files
 .env
 *.env.local
 backend/.env
 frontend/.env
+.dev.vars
+*/.dev.vars
 
 # Logs & OS files
 *.log

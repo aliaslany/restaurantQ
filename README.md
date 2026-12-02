@@ -28,12 +28,41 @@
    - Spatial proximity utility (`Haversine` distance + exponential decay from GPS or Amirkabir University origin) + price tier + audit trust filters.
    - Explainable match reasons, negative-gap warnings, side-by-side comparison (`/compare`), and an **Owner Quality Improvement Advisor**.
 
-4. **Bilingual RTL/LTR Experience (`frontend/src/i18n/`)**
-   - Persian (`fa`, RTL default) and English (`en`, LTR) instant toggle.
+4. **Simplified Animated UI & Snippets (`frontend/`)**
+   - Clean progressive disclosure powered by `framer-motion`: compact hero header with a toggleable *"How Scoring Works"* methodology snippet, a collapsible priority-weights drawer inside the Recommendation Workbench, expandable *"Quick Snippet"* quality breakdown drawers inside each venue card, and animated `layoutId` segmented tabs on Venue Details (`Gap-5`, `Spiral Waves`, `Owner Advisor`, `Location & Menu`).
+   - Bilingual **Persian (`fa`, RTL default)** and **English (`en`, LTR)** instant toggle.
+
+5. **Always-On Edge Deployment (GitHub Pages + Cloudflare Workers + D1)**
+   - **Frontend**: Built as a static SPA (`HashRouter`, relative `./` asset base) and published via `.github/workflows/deploy-pages.yml`, served at **`https://restaurantq.startstar.ir`**.
+   - **Edge API & Database (`worker/`)**: TypeScript Cloudflare Worker (`restaurantq-api`) serving `/api/*` directly on `https://restaurantq.startstar.ir/api/*`, backed by **Cloudflare D1** (`restaurantq-db`) seeded from the PostgreSQL thesis dataset (`worker/migrations/0001_init.sql` & `0002_seed.sql`), using WebCrypto `PBKDF2-SHA256` authentication and `HMAC-SHA256` JWT tokens.
+
+---
+
+## Always-On Edge Deployment (`worker/`)
+
+```bash
+cd worker
+npm install
+npm run typecheck && npm test
+npx wrangler d1 migrations apply restaurantq-db --remote
+npx wrangler deploy
+npx wrangler secret put JWT_SECRET
+```
+- GitHub Actions automatically builds and publishes GitHub Pages (`deploy-pages.yml`) and optionally deploys Worker/D1 updates (`deploy-worker.yml` when `CLOUDFLARE_DEPLOY_ENABLED=true` and Cloudflare secrets are set).
 
 ---
 
 ## Local Development
+
+### Option A — Cloudflare Worker + Local D1
+```bash
+cd worker
+npm install
+npx wrangler d1 migrations apply restaurantq-db --local
+npx wrangler dev
+```
+
+### Option B — PostgreSQL + Express + Prisma (`backend/`)
 
 ### Prerequisites
 - Node.js 22+

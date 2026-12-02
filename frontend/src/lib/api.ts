@@ -1,6 +1,22 @@
 import type { QuestionItem, ServiceDomainMeta, User, VenueDetail, VenueSummary } from '../types';
 
-const API_BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '') + '/api';
+function resolveApiBase(): string {
+  const configured = (import.meta.env.VITE_API_URL || '').trim().replace(/\/$/, '');
+  if (configured) return `${configured}/api`;
+  if (typeof window !== 'undefined' && window.location.hostname === 'aliaslany.github.io') {
+    return 'https://restaurantq.startstar.ir/api';
+  }
+  return '/api';
+}
+
+export const API_BASE = resolveApiBase();
+
+export function resolveImageUrl(imageUrl?: string | null): string | null {
+  if (!imageUrl) return null;
+  if (/^https?:\/\//i.test(imageUrl)) return imageUrl;
+  const clean = imageUrl.replace(/^\/+/, '');
+  return `./${clean}`;
+}
 
 export function getStoredToken(): string | null {
   return localStorage.getItem('foodcheck_token');

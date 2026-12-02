@@ -1,5 +1,6 @@
 import { Award, ExternalLink } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { API_BASE } from '../lib/api';
 
 export default function Footer() {
   const { t, lang } = useLanguage();
@@ -15,7 +16,7 @@ export default function Footer() {
 
         <div className="flex items-center gap-4 text-xs font-semibold text-slate-500">
           <a
-            href="/api/docs"
+            href={`${API_BASE}/docs`}
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-1 hover:text-emerald-700"
