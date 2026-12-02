@@ -1,81 +1,45 @@
-import { useState } from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import { Grid, GridItem, HStack, Show } from "@chakra-ui/react";
-import NavBar from "./components/NavBar";
-import RestaurantGrid from "./components/RestaurantGrid";
-import AddRestaurant from "./components/AddRestaurant";
-import CategpryList from "./components/CategpryList";
-import { ToastContainer } from "react-toastify";
-import "react-toastify/dist/ReactToastify.css";
-import CategoryListAsSideMenu from "./components/CategoryListAsSideMenu";
-import { Category } from "./hooks/useCategory";
-import SortSelector from "./components/SortOrderSelector";
-import RestaurantHeading from "./components/RestaurantHeading";
-import RestaurantDetailsPage from "./components/RestaurantDetailsPage";
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { MotionConfig } from 'framer-motion';
+import { LanguageProvider } from './i18n/LanguageContext';
+import { AuthProvider } from './context/AuthContext';
+import { CompareProvider } from './context/CompareContext';
+import Navbar from './components/Navbar';
+import Footer from './components/Footer';
+import AuthModal from './components/AuthModal';
+import HomePage from './pages/HomePage';
+import VenueDetailPage from './pages/VenueDetailPage';
+import EvaluatePage from './pages/EvaluatePage';
+import ComparePage from './pages/ComparePage';
+import MethodologyPage from './pages/MethodologyPage';
+import DashboardPage from './pages/DashboardPage';
 
-export interface RestaurantQuery {
-  category: Category | null;
-  searchText: string;
-  sortOrder: string;
-}
-function App() {
-  const [restaurantQuery, setRestaurantQuery] = useState<RestaurantQuery>(
-    {} as RestaurantQuery
-  );
+export default function App() {
   return (
-    <BrowserRouter>
-      <Grid
-        templateAreas={{
-          base: `"nav" "main"`,
-          lg: `"nav nav" "aside main"`,
-        }}
-        templateColumns={{
-          base: "1fr",
-          lg: "200px 1fr",
-        }}
-      >
-        <GridItem area="nav">
-          <NavBar
-            onSearch={(searchText) =>
-              setRestaurantQuery({ ...restaurantQuery, searchText })
-            }
-          />
-        </GridItem>
-        <Show above="lg">
-          <GridItem area="aside" paddingX={3} paddingY={6}>
-            <CategoryListAsSideMenu
-              selectedCategory={restaurantQuery.category}
-              onSelectCategory={(category) =>
-                setRestaurantQuery({ ...restaurantQuery, category })
-              }
-            />
-          </GridItem>
-        </Show>
-        <GridItem area="main">
-          <HStack paddingRight={8} marginTop={7}>
-            <RestaurantHeading restaurantQuery={restaurantQuery} />
-            <SortSelector
-              sortOrder={restaurantQuery.sortOrder}
-              onSelectSortOrder={(sortOrder) =>
-                setRestaurantQuery({ ...restaurantQuery, sortOrder })
-              }
-            />
-          </HStack>
-          <Routes>
-            <Route
-              path="/"
-              element={<RestaurantGrid restaurantQuery={restaurantQuery} />}
-            />
-            <Route path="/addrestaurant" element={<AddRestaurant />} />
-            <Route path="/categories" element={<CategpryList />} />
-            <Route path="/restaurant/:id" element={<RestaurantDetailsPage />} />
-            {/* Add more routes as needed */}
-          </Routes>
-        </GridItem>
-      </Grid>
-      <ToastContainer />
-    </BrowserRouter>
+    <MotionConfig reducedMotion="user">
+      <LanguageProvider>
+        <AuthProvider>
+          <CompareProvider>
+            <HashRouter>
+              <div className="flex min-h-screen flex-col bg-slate-50">
+                <Navbar />
+                <main className="flex-1">
+                  <Routes>
+                    <Route path="/" element={<HomePage />} />
+                    <Route path="/venues/:idOrSlug" element={<VenueDetailPage />} />
+                    <Route path="/evaluate" element={<EvaluatePage />} />
+                    <Route path="/evaluate/:venueId" element={<EvaluatePage />} />
+                    <Route path="/compare" element={<ComparePage />} />
+                    <Route path="/methodology" element={<MethodologyPage />} />
+                    <Route path="/dashboard" element={<DashboardPage />} />
+                  </Routes>
+                </main>
+                <Footer />
+                <AuthModal />
+              </div>
+            </HashRouter>
+          </CompareProvider>
+        </AuthProvider>
+      </LanguageProvider>
+    </MotionConfig>
   );
 }
-
-export default App;

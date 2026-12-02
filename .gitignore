@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+*/node_modules/
+
+# Build outputs
+dist/
+*/dist/
+build/
+.wrangler/
+*/.wrangler/
+
+# Environment files
+.env
+*.env.local
+backend/.env
+frontend/.env
+.dev.vars
+*/.dev.vars
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Test coverage
+coverage/

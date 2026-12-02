@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "restaurantq-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-02",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "restaurantq.startstar.ir/api/*",
+      "zone_name": "startstar.ir"
+    }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.25
+    }
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "restaurantq-db",
+      "database_id": "f99e8757-1d67-44c8-9a19-b44ecdbc5453",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

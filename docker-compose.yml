@@ -1,0 +1,56 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: foodcheck_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-foodcheck_v2}
+    ports:
+      - "5432:5432"
+    volumes:
+      - foodcheck_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-foodcheck_v2}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: foodcheck_backend
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5080
+      DATABASE_URL: postgresql://${POSTGRES_USER:-postgres}:${POSTGRES_PASSWORD:-postgres}@postgres:5432/${POSTGRES_DB:-foodcheck_v2}?schema=public
+      JWT_SECRET: ${JWT_SECRET:-change-me-in-production-super-secret-key}
+      CORS_ORIGIN: ${CORS_ORIGIN:-http://localhost:5173}
+      NESHAN_API_KEY: ${NESHAN_API_KEY:-}
+    ports:
+      - "5080:5080"
+    volumes:
+      - ./backend/public/images:/app/public/images
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_URL: ${VITE_API_URL:-http://localhost:5080}
+        VITE_NESHAN_WEB_KEY: ${VITE_NESHAN_WEB_KEY:-}
+    container_name: foodcheck_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "5173:80"
+
+volumes:
+  foodcheck_pg_data:
